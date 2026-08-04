@@ -1,12 +1,12 @@
 import { useCapsule } from "@/lib/use-capsule";
 import { isBefore, startOfDay, differenceInDays } from "date-fns";
 import { Link } from "wouter";
-import { Lock, Mail, Unlock, ArrowRight, CloudRain, Sun } from "lucide-react";
+import { Lock, Mail, Unlock, CloudRain, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 export default function Home() {
-  const { lockedEntries } = useCapsule();
+  const { entries, lockedEntries } = useCapsule();
   const today = startOfDay(new Date());
 
   const readyToOpen = lockedEntries.filter((e) =>
@@ -15,6 +15,9 @@ export default function Home() {
   const stillLocked = lockedEntries.filter(
     (e) => !isBefore(new Date(e.revealDate), today) && new Date(e.revealDate).getTime() !== today.getTime()
   );
+
+  // True empty: no entries of any kind have ever been created
+  const trulyEmpty = entries.length === 0;
 
   return (
     <div className="flex-1 flex flex-col pt-8 px-6 pb-6">
@@ -27,7 +30,8 @@ export default function Home() {
         </p>
       </header>
 
-      {lockedEntries.length === 0 ? (
+      {trulyEmpty ? (
+        // No entries at all — show full empty state with CTA
         <div className="flex-1 flex flex-col items-center justify-center text-center mt-12 mb-12 opacity-80">
           <div className="w-20 h-20 bg-muted/50 rounded-full flex items-center justify-center mb-4">
             <Mail className="w-8 h-8 text-muted-foreground" />
@@ -44,6 +48,19 @@ export default function Home() {
           >
             Create first entry
           </Link>
+        </div>
+      ) : lockedEntries.length === 0 ? (
+        // Entries exist but all have been revealed — quiet "all clear" message
+        <div className="flex-1 flex flex-col items-center justify-center text-center mt-12 mb-12 opacity-70">
+          <div className="w-20 h-20 bg-muted/40 rounded-full flex items-center justify-center mb-4">
+            <Mail className="w-8 h-8 text-muted-foreground/60" />
+          </div>
+          <h2 className="text-lg font-medium text-foreground mb-2">
+            Nothing sealed right now
+          </h2>
+          <p className="text-sm text-muted-foreground max-w-[250px]">
+            All your entries have been opened. Add something new whenever you're ready.
+          </p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -81,7 +98,7 @@ export default function Home() {
 
 function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
   const daysUntil = differenceInDays(new Date(entry.revealDate), startOfDay(new Date()));
-  
+
   const isWorry = entry.type === "worry";
   const Icon = isWorry ? CloudRain : Sun;
 
@@ -110,7 +127,7 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
               {entry.category}
             </span>
           </div>
-          
+
           <div className="flex items-center gap-1 text-xs font-medium bg-background px-2 py-1 rounded-full shadow-sm">
             {isReady ? (
               <>
