@@ -1,0 +1,39 @@
+Build a simple, clean, mobile-friendly web app called a “Worry & Hope Time Capsule.” The core idea: users log a worry or a hope, lock it until a future date they choose, and then get to see whether it actually happened — building a private record of how often their worries come true.
+Core Flow
+	1.	Log an entry
+	•	User picks a type: “Worry” or “Hope” (same mechanic, opposite emotional framing)
+	•	User writes a short text entry describing the worry/hope
+	•	User picks a category tag: School, Social, Health, Family, Future/Career, Other
+	•	User rates expected severity/excitement on a 1–10 scale (how bad the worry feels, or how much they want the hope to happen)
+	•	User optionally links the entry to a specific future event instead of a plain date (e.g. “first day of college,” “the big game,” “results day”) for extra emotional weight — otherwise they just pick a reveal date
+	•	Entry is then locked — hidden from the main view until its reveal date
+	2.	Reveal
+	•	When the reveal date arrives, the entry becomes available to open
+	•	On opening, user marks the outcome: Came True / Didn’t Happen / Partially
+	•	User rates the actual severity/excitement on the same 1–10 scale
+	•	App shows the gap between their original guess and the actual outcome (e.g. “You expected an 8/10, it turned out to be a 2/10”)
+	3.	Stats / Insights screen
+	•	Overall accuracy: “Of your 20 worries, 3 came true” (%, with a simple counter or ring chart)
+	•	Breakdown by category, so the user can see which areas (school, social, etc.) they catastrophize about most
+	•	Average gap between predicted severity and actual severity, shown as a simple stat
+	•	A simple horizontal visual timeline: a row of dots, one per entry, color-coded by outcome (e.g. green = didn’t happen, red = came true, yellow = partial), ordered by date — should look clean enough to screenshot and share
+	•	Streak counter: tracks how many reveals in a row the user has actually opened and rated (not for productivity pressure — frame it gently, like “you’ve checked back 10 times in a row”)
+Screens
+	•	Home: list of active (locked) entries, showing type icon (worry/hope), category tag, and days until reveal. Entries whose reveal date has passed are highlighted as “Ready to reveal.”
+	•	New Entry: form for text, type, category, severity/excitement rating, and reveal date or linked event
+	•	Reveal: shown when opening a ready entry — displays original text/rating, asks for outcome + actual rating
+	•	Insights: accuracy %, category breakdown, severity gap stat, timeline visualization, streak counter
+	•	Entry history: simple list/log of all past revealed entries, most recent first
+Design requirements
+	•	Simple, clean, minimal UI — lots of whitespace, calm color palette (soft blues/greens, avoid harsh reds except as a subtle outcome color)
+	•	No login or account system for this version — store everything in local storage on the device, since this data is private and sensitive
+	•	Mobile-first responsive layout
+	•	Locked entries should visually look “sealed” (e.g. a lock icon or envelope style) until their reveal date, and should not be openable early
+	•	Keep copy short and human, not clinical — this should feel personal, not like a therapy app
+Explicitly do NOT include
+	•	No social features, sharing, or public feeds — this is a private, personal app
+	•	No randomized/surprise reveal dates — users should always pick their own exact date or linked event
+	•	No general-purpose notes or to-do list sections — keep the app focused entirely on the log → lock → reveal → reflect mechanic
+Tech notes
+	•	Store entries as an array of objects in local storage, each with: id, type (worry/hope), text, category, predicted rating, reveal date or event label, locked status, outcome, actual rating, revealed date
+	•	Keep it a single-page app if possible for simplicity

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Worry & Hope Time Capsule"
+description = "A private, mobile-first web app for logging worries and hopes, locking them until a future reveal date, and reflecting on how accurate your predictions were. All data stored in localStorage — no account needed."
+version = "1.0.0"
+id = "artifacts/time-capsule"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25980
+
+[services.development]
+run = "pnpm --filter @workspace/time-capsule run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/time-capsule", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/time-capsule/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25980"
+BASE_PATH = "/"
