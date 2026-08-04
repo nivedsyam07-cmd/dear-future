@@ -1,66 +1,98 @@
 import { Link, useLocation } from "wouter";
 import { Home, BarChart2, Plus, History } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
 
   return (
     <div className="min-h-[100dvh] w-full bg-background flex flex-col items-center">
-      <div className="w-full max-w-[430px] flex-1 flex flex-col relative pb-24 shadow-2xl shadow-black/5 bg-background overflow-x-hidden">
+      <div className="w-full max-w-[430px] flex-1 flex flex-col relative pb-28 bg-background overflow-x-hidden">
         {children}
       </div>
 
-      {/* Bottom Navigation */}
-      <div className="fixed bottom-0 w-full max-w-[430px] mx-auto bg-card border-t border-border flex justify-between px-6 items-center h-16 pb-safe z-50">
-        <NavItem href="/" icon={Home} label="Home" active={location === "/"} />
-        <NavItem
-          href="/insights"
-          icon={BarChart2}
-          label="Insights"
-          active={location === "/insights"}
-        />
+      {/* Arc Bottom Navigation */}
+      <div className="fixed bottom-0 w-full max-w-[430px] z-50">
+        {/* Nav background */}
+        <div
+          className="relative bg-card/95 backdrop-blur-md border-t border-border/30"
+          style={{ height: "72px" }}
+        >
+          {/* Central + Button — raised above the bar at the apex of the arc */}
+          <Link href="/new">
+            <motion.div
+              whileTap={{ scale: 0.88 }}
+              className="absolute left-1/2 -translate-x-1/2 -top-[26px] bg-primary text-primary-foreground w-[52px] h-[52px] rounded-full shadow-xl shadow-primary/20 border-[3px] border-background flex items-center justify-center z-10"
+            >
+              <Plus className="w-5 h-5" />
+            </motion.div>
+          </Link>
 
-        <Link href="/new" className="flex flex-col items-center justify-center -mt-8 relative group">
-          <div className="bg-primary text-primary-foreground p-3.5 rounded-full shadow-lg shadow-primary/30 transition-transform active:scale-95 group-hover:bg-primary/90">
-            <Plus className="w-6 h-6" />
-          </div>
-        </Link>
+          {/*
+            Arc positions (r=65px, + center at y=-26px from nav top):
+              Home    — 60° left of down  → x: center-56px, y from nav top: 7px
+              Insights— straight down     → x: center,      y from nav top: 39px
+              History — 60° right of down → x: center+56px, y from nav top: 7px
+          */}
+          <ArcNavItem
+            href="/"
+            icon={Home}
+            label="Home"
+            active={location === "/"}
+            style={{ position: "absolute", left: "37%", top: "7px", transform: "translateX(-50%)" }}
+          />
 
-        <NavItem
-          href="/history"
-          icon={History}
-          label="History"
-          active={location === "/history" || location.startsWith("/reveal")}
+          <ArcNavItem
+            href="/insights"
+            icon={BarChart2}
+            label="Insights"
+            active={location === "/insights"}
+            style={{ position: "absolute", left: "50%", top: "38px", transform: "translateX(-50%)" }}
+          />
+
+          <ArcNavItem
+            href="/history"
+            icon={History}
+            label="History"
+            active={location === "/history" || location.startsWith("/reveal")}
+            style={{ position: "absolute", left: "63%", top: "7px", transform: "translateX(-50%)" }}
+          />
+        </div>
+
+        {/* Safe-area spacer */}
+        <div
+          className="bg-card/95"
+          style={{ paddingBottom: "env(safe-area-inset-bottom, 4px)" }}
         />
-        {/* Invisible spacer to balance the flex if we wanted 5 items, but we have 4 (Home, Insights, New, History). New is absolute visually but takes space in flex? Actually no, New is flex-col so it takes space. 
-            So we have 4 flex items. They distribute nicely. */}
       </div>
     </div>
   );
 }
 
-function NavItem({
+function ArcNavItem({
   href,
   icon: Icon,
   label,
   active,
+  style,
 }: {
   href: string;
   icon: any;
   label: string;
   active: boolean;
+  style?: React.CSSProperties;
 }) {
   return (
-    <Link href={href} className="flex flex-col items-center justify-center gap-1 min-w-[64px] text-muted-foreground transition-colors hover:text-foreground">
+    <Link href={href} style={style} className="flex flex-col items-center gap-0.5 transition-colors">
       <Icon
-        className={cn("w-5 h-5", active ? "text-primary" : "text-muted-foreground/60")}
+        className={cn("w-5 h-5", active ? "text-primary" : "text-muted-foreground/45")}
         strokeWidth={active ? 2.5 : 2}
       />
       <span
         className={cn(
-          "text-[10px] font-medium transition-colors",
-          active ? "text-primary" : "text-muted-foreground/60"
+          "text-[10px] font-medium leading-none",
+          active ? "text-primary" : "text-muted-foreground/45"
         )}
       >
         {label}

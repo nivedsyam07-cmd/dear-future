@@ -9,19 +9,22 @@ export default function Home() {
   const { entries, lockedEntries } = useCapsule();
   const today = startOfDay(new Date());
 
-  const readyToOpen = lockedEntries.filter((e) =>
-    isBefore(new Date(e.revealDate), today) || new Date(e.revealDate).getTime() === today.getTime()
+  const readyToOpen = lockedEntries.filter(
+    (e) =>
+      isBefore(new Date(e.revealDate), today) ||
+      new Date(e.revealDate).getTime() === today.getTime()
   );
   const stillLocked = lockedEntries.filter(
-    (e) => !isBefore(new Date(e.revealDate), today) && new Date(e.revealDate).getTime() !== today.getTime()
+    (e) =>
+      !isBefore(new Date(e.revealDate), today) &&
+      new Date(e.revealDate).getTime() !== today.getTime()
   );
 
-  // True empty: no entries of any kind have ever been created
   const trulyEmpty = entries.length === 0;
 
   return (
     <div className="flex-1 flex flex-col pt-8 px-6 pb-6">
-      <header className="mb-8">
+      <header className="mb-8 text-center">
         <h1 className="text-2xl font-serif font-medium text-foreground">
           Your Time Capsule
         </h1>
@@ -31,7 +34,6 @@ export default function Home() {
       </header>
 
       {trulyEmpty ? (
-        // No entries at all — show full empty state with CTA
         <div className="flex-1 flex flex-col items-center justify-center text-center mt-12 mb-12 opacity-80">
           <div className="w-20 h-20 bg-muted/50 rounded-full flex items-center justify-center mb-4">
             <Mail className="w-8 h-8 text-muted-foreground" />
@@ -50,7 +52,6 @@ export default function Home() {
           </Link>
         </div>
       ) : lockedEntries.length === 0 ? (
-        // Entries exist but all have been revealed — quiet "all clear" message
         <div className="flex-1 flex flex-col items-center justify-center text-center mt-12 mb-12 opacity-70">
           <div className="w-20 h-20 bg-muted/40 rounded-full flex items-center justify-center mb-4">
             <Mail className="w-8 h-8 text-muted-foreground/60" />
@@ -97,8 +98,10 @@ export default function Home() {
 }
 
 function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
-  const daysUntil = differenceInDays(new Date(entry.revealDate), startOfDay(new Date()));
-
+  const daysUntil = differenceInDays(
+    new Date(entry.revealDate),
+    startOfDay(new Date())
+  );
   const isWorry = entry.type === "worry";
   const Icon = isWorry ? CloudRain : Sun;
 
@@ -109,8 +112,8 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
         className={cn(
           "relative overflow-hidden p-5 rounded-2xl border transition-all duration-300 flex flex-col gap-3",
           isReady
-            ? "bg-card border-primary/30 shadow-[0_0_20px_-5px_rgba(var(--ring),0.2)] cursor-pointer"
-            : "bg-muted/30 border-transparent opacity-80 cursor-default"
+            ? "bg-card border-primary/30 shadow-[0_0_24px_-4px_hsl(162_30%_52%_/_0.15)] cursor-pointer"
+            : "bg-muted/20 border-border/40 opacity-75 cursor-default"
         )}
       >
         <div className="flex justify-between items-start">
@@ -118,7 +121,9 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
             <div
               className={cn(
                 "p-2 rounded-full",
-                isWorry ? "bg-slate-500/10 text-slate-600 dark:text-slate-400" : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                isWorry
+                  ? "bg-slate-500/15 text-slate-400"
+                  : "bg-amber-500/15 text-amber-400"
               )}
             >
               <Icon className="w-4 h-4" />
@@ -128,7 +133,7 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-1 text-xs font-medium bg-background px-2 py-1 rounded-full shadow-sm">
+          <div className="flex items-center gap-1 text-xs font-medium bg-background/60 px-2 py-1 rounded-full">
             {isReady ? (
               <>
                 <Unlock className="w-3.5 h-3.5 text-primary" />
@@ -161,7 +166,7 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
         </div>
 
         {isReady && (
-          <div className="absolute -right-4 -bottom-4 opacity-[0.03] pointer-events-none">
+          <div className="absolute -right-4 -bottom-4 opacity-[0.04] pointer-events-none">
             <Mail className="w-32 h-32" />
           </div>
         )}

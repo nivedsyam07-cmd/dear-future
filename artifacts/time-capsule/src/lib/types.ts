@@ -6,7 +6,8 @@ export interface Entry {
   id: string;
   type: EntryType;
   text: string;
-  category: Category;
+  /** Saved as a string so custom "Other" labels are preserved verbatim */
+  category: string;
   predictedRating: number; // 1–10
   revealDate: string; // ISO date string
   eventLabel?: string;

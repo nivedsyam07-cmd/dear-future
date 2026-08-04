@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useCapsule } from "@/lib/use-capsule";
 import { useLocation, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, CheckCircle2, CircleDashed, XCircle, ChevronRight, MailOpen, Lock } from "lucide-react";
+import { ArrowLeft, CheckCircle2, CircleDashed, XCircle, ChevronRight, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 
@@ -10,9 +10,9 @@ export default function RevealEntry() {
   const [, setLocation] = useLocation();
   const { id } = useParams();
   const { entries, revealEntry } = useCapsule();
-  
-  const entry = entries.find(e => e.id === id);
-  
+
+  const entry = entries.find((e) => e.id === id);
+
   const [step, setStep] = useState<"sealed" | "read" | "reflect">("sealed");
   const [outcome, setOutcome] = useState<any>(null);
   const [actualRating, setActualRating] = useState(5);
@@ -21,7 +21,9 @@ export default function RevealEntry() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
         <p className="text-muted-foreground">Entry not found.</p>
-        <button onClick={() => setLocation("/")} className="mt-4 text-primary underline">Go back</button>
+        <button onClick={() => setLocation("/")} className="mt-4 text-primary underline">
+          Go back
+        </button>
       </div>
     );
   }
@@ -43,7 +45,7 @@ export default function RevealEntry() {
   return (
     <div className="flex-1 flex flex-col bg-background z-20 relative h-[100dvh]">
       <header className="flex items-center px-4 py-4 absolute top-0 w-full z-10">
-        <button 
+        <button
           onClick={() => setLocation("/")}
           className="p-2 -ml-2 rounded-full bg-background/50 backdrop-blur-sm hover:bg-muted/50 transition-colors"
         >
@@ -60,17 +62,19 @@ export default function RevealEntry() {
               exit={{ opacity: 0, scale: 0.9, y: -20 }}
               className="flex-1 flex flex-col items-center justify-center p-8 text-center"
             >
-              <div className="w-24 h-24 bg-card shadow-xl rounded-2xl flex items-center justify-center mb-8 border border-border">
+              <div className="w-24 h-24 bg-card shadow-xl rounded-2xl flex items-center justify-center mb-8 border border-border/50">
                 <Lock className="w-10 h-10 text-muted-foreground" />
               </div>
-              <h2 className="text-2xl font-serif text-foreground mb-2">Time to open it</h2>
+              <h2 className="text-2xl font-serif text-foreground mb-2 text-center">
+                Time to open it
+              </h2>
               <p className="text-muted-foreground mb-12">
                 You sealed this {entry.type} {daysAgo} ago.
               </p>
-              
+
               <button
                 onClick={() => setStep("read")}
-                className="w-full bg-primary text-primary-foreground py-4 rounded-xl font-medium shadow-lg shadow-primary/20 hover:shadow-xl transition-all active:scale-95"
+                className="w-full bg-primary text-primary-foreground py-4 rounded-xl font-medium shadow-lg shadow-primary/15 hover:shadow-xl transition-all active:scale-95"
               >
                 Break the seal
               </button>
@@ -94,16 +98,18 @@ export default function RevealEntry() {
                     Written {formatDistanceToNow(new Date(entry.createdAt))} ago
                   </span>
                 </div>
-                
+
                 <h2 className="text-3xl font-serif text-foreground mb-8 leading-snug">
                   {entry.text}
                 </h2>
-                
-                <div className="bg-card border p-5 rounded-2xl">
+
+                <div className="bg-card border border-border/50 p-5 rounded-2xl">
                   <p className="text-sm text-muted-foreground mb-2">How you felt then:</p>
                   <div className="flex items-end gap-2">
                     <span className="text-3xl font-serif text-primary">{entry.predictedRating}</span>
-                    <span className="text-muted-foreground pb-1">/10 {isWorry ? "severity" : "excitement"}</span>
+                    <span className="text-muted-foreground pb-1">
+                      /10 {isWorry ? "severity" : "excitement"}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -124,8 +130,8 @@ export default function RevealEntry() {
               animate={{ opacity: 1, x: 0 }}
               className="flex-1 flex flex-col px-6 pt-20 pb-8 overflow-y-auto"
             >
-              <div>
-                <h2 className="text-2xl font-serif text-foreground mb-2">Looking back...</h2>
+              <div className="text-center">
+                <h2 className="text-2xl font-serif text-foreground mb-2">Looking back…</h2>
                 <p className="text-muted-foreground text-sm">How did things actually turn out?</p>
               </div>
 
@@ -134,11 +140,23 @@ export default function RevealEntry() {
                   onClick={() => setOutcome("came_true")}
                   className={cn(
                     "w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-colors",
-                    outcome === "came_true" ? "border-rose-300 bg-rose-50 dark:bg-rose-950/30" : "bg-card hover:bg-muted"
+                    outcome === "came_true"
+                      ? "border-rose-400/50 bg-rose-500/10"
+                      : "bg-card border-border/50 hover:bg-muted/50"
                   )}
                 >
-                  <CheckCircle2 className={cn("w-5 h-5", outcome === "came_true" ? "text-rose-500" : "text-muted-foreground")} />
-                  <span className={cn("font-medium", outcome === "came_true" ? "text-rose-700 dark:text-rose-300" : "text-foreground")}>
+                  <CheckCircle2
+                    className={cn(
+                      "w-5 h-5",
+                      outcome === "came_true" ? "text-rose-400" : "text-muted-foreground"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "font-medium",
+                      outcome === "came_true" ? "text-rose-300" : "text-foreground"
+                    )}
+                  >
                     It came true
                   </span>
                 </button>
@@ -147,11 +165,23 @@ export default function RevealEntry() {
                   onClick={() => setOutcome("partially")}
                   className={cn(
                     "w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-colors",
-                    outcome === "partially" ? "border-amber-300 bg-amber-50 dark:bg-amber-950/30" : "bg-card hover:bg-muted"
+                    outcome === "partially"
+                      ? "border-amber-400/50 bg-amber-500/10"
+                      : "bg-card border-border/50 hover:bg-muted/50"
                   )}
                 >
-                  <CircleDashed className={cn("w-5 h-5", outcome === "partially" ? "text-amber-500" : "text-muted-foreground")} />
-                  <span className={cn("font-medium", outcome === "partially" ? "text-amber-700 dark:text-amber-300" : "text-foreground")}>
+                  <CircleDashed
+                    className={cn(
+                      "w-5 h-5",
+                      outcome === "partially" ? "text-amber-400" : "text-muted-foreground"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "font-medium",
+                      outcome === "partially" ? "text-amber-300" : "text-foreground"
+                    )}
+                  >
                     Partially / Sort of
                   </span>
                 </button>
@@ -160,11 +190,23 @@ export default function RevealEntry() {
                   onClick={() => setOutcome("didnt_happen")}
                   className={cn(
                     "w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-colors",
-                    outcome === "didnt_happen" ? "border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30" : "bg-card hover:bg-muted"
+                    outcome === "didnt_happen"
+                      ? "border-emerald-400/50 bg-emerald-500/10"
+                      : "bg-card border-border/50 hover:bg-muted/50"
                   )}
                 >
-                  <XCircle className={cn("w-5 h-5", outcome === "didnt_happen" ? "text-emerald-500" : "text-muted-foreground")} />
-                  <span className={cn("font-medium", outcome === "didnt_happen" ? "text-emerald-700 dark:text-emerald-300" : "text-foreground")}>
+                  <XCircle
+                    className={cn(
+                      "w-5 h-5",
+                      outcome === "didnt_happen" ? "text-emerald-400" : "text-muted-foreground"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "font-medium",
+                      outcome === "didnt_happen" ? "text-emerald-300" : "text-foreground"
+                    )}
+                  >
                     It didn't happen
                   </span>
                 </button>
@@ -175,26 +217,29 @@ export default function RevealEntry() {
                   <span>How {isWorry ? "bad" : "great"} was it actually?</span>
                   <span className="text-primary font-bold">{actualRating}/10</span>
                 </label>
-                <input 
-                  type="range" 
-                  min="1" 
-                  max="10" 
-                  value={actualRating} 
+                <input
+                  type="range"
+                  min="1"
+                  max="10"
+                  value={actualRating}
                   onChange={(e) => setActualRating(Number(e.target.value))}
                   className="w-full accent-primary"
                 />
-                
-                {/* Gap Message */}
-                <div className="bg-primary/10 p-4 rounded-xl mt-6 text-sm text-center">
+
+                <div className="bg-primary/10 border border-primary/20 p-4 rounded-xl mt-6 text-sm text-center">
                   <span className="text-primary font-medium">
                     You expected a {entry.predictedRating}, it was a {actualRating}.
                   </span>
                   <p className="text-muted-foreground mt-1 text-xs">
-                    {actualRating < entry.predictedRating 
-                      ? (isWorry ? "Not as bad as you feared." : "Not quite as amazing as hoped.")
+                    {actualRating < entry.predictedRating
+                      ? isWorry
+                        ? "Not as bad as you feared."
+                        : "Not quite as amazing as hoped."
                       : actualRating > entry.predictedRating
-                        ? (isWorry ? "It was tougher than expected." : "Better than you imagined!")
-                        : "Exactly as you predicted."}
+                      ? isWorry
+                        ? "It was tougher than expected."
+                        : "Better than you imagined!"
+                      : "Exactly as you predicted."}
                   </p>
                 </div>
               </div>
@@ -202,7 +247,7 @@ export default function RevealEntry() {
               <button
                 onClick={handleFinish}
                 disabled={!outcome}
-                className="mt-auto w-full bg-primary text-primary-foreground py-4 rounded-xl font-medium shadow-lg shadow-primary/20 disabled:opacity-50 transition-opacity"
+                className="mt-auto w-full bg-primary text-primary-foreground py-4 rounded-xl font-medium shadow-lg shadow-primary/15 disabled:opacity-40 transition-opacity"
               >
                 Save Reflection
               </button>

@@ -1,0 +1,41 @@
+Make the following updates to the app:
+
+1. Dark mode
+
+Switch the whole app to dark mode. Use a dark, calm navy blue as the primary background color (something like 
+#0F1A2E or similar deep navy — not pure black). Text and UI elements should have enough contrast to stay easily readable against this background. Keep the existing accent colors, but adjust them if needed so they still feel calm and legible on a dark background.
+
+2. Bottom navigation redesign
+
+Fix the bottom navigation bar. Instead of a standard row of evenly spaced icons, redesign it as:
+
+A central "+" (add entry) button, raised above the bar, positioned at the top-center of the nav area — this should look like the primary action button
+The other three navigation buttons (e.g. Home, History, Insights) arranged in a semicircle/arc beneath and around the plus button, rather than a flat row This should feel like one cohesive curved dashboard shape, not a standard tab bar.
+3. Centered headers
+
+On every page/screen, center all page headers/titles. None should be left-aligned — update this globally across Home, New Entry, Reveal, Insights, and History screens.
+
+4. "Other" category custom input
+
+When a user selects the "Other" category while creating an entry, show an additional text input where they can type in their own custom category label. Save and display this custom label instead of the generic word "Other" wherever categories are shown (including in Insights' category breakdown).
+
+5. Lock animation
+
+When a user locks a new worry or hope entry, play a short, satisfying animation to visually confirm it's been sealed — for example, an envelope sealing shut, a padlock clicking closed, or the entry card visually "sealing" itself before it moves to the locked/active list. Keep it quick (under 1 second) and smooth, not flashy or distracting.
+
+6. Fix entry counting bug
+
+There's currently a bug: locked/active entries are not being counted properly, and the home screen still shows an empty-state message like "make your first entry" even when locked entries already exist. Fix this so that:
+
+All entries (locked and revealed) are correctly counted and stored
+The empty-state message only appears when there are truly zero entries of any kind
+The home screen accurately reflects the real number of active/locked entries at all times
+7. History section update
+
+Update the History screen so that:
+
+It shows every entry that has been created, including ones that are still locked (not yet revealed)
+Locked entries in History cannot be opened or clicked into — they should be read-only in this view
+For each entry in History, only show the topic/short label and its reveal ("open") date — no other details should be visible until it's actually revealed from the main flow
+
+After making these changes, do a quick pass to confirm: the empty state only shows with zero total entries, locked entries appear in both Home and History correctly, and the semicircle nav still works cleanly on mobile screen widths.
