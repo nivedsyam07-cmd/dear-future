@@ -53,7 +53,7 @@ export default function NewEntry() {
 
     // Play the sealing animation, then navigate home
     setIsSealing(true);
-    setTimeout(() => setLocation("/"), 900);
+    setTimeout(() => setLocation("/"), 1850);
   };
 
   return (
@@ -69,7 +69,7 @@ export default function NewEntry() {
             <motion.div
               initial={{ scale: 0.4, opacity: 0, rotate: -10 }}
               animate={{ scale: [0.4, 1.15, 1], opacity: 1, rotate: [-10, 5, 0] }}
-              transition={{ duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
+              transition={{ duration: 1.1, ease: [0.34, 1.56, 0.64, 1] }}
               className="w-24 h-24 bg-primary/15 border border-primary/25 rounded-full flex items-center justify-center mb-6"
             >
               <Lock className="w-11 h-11 text-primary" />

@@ -16,8 +16,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="fixed bottom-0 w-full max-w-[430px] z-50">
         {/* Nav background */}
         <div
-          className="relative bg-card/95 backdrop-blur-md border-t border-border/30"
-          style={{ height: "72px" }}
+          className="relative bg-card/95 backdrop-blur-md border-t border-border/30 rounded-t-[28px]"
+          style={{ height: "76px" }}
         >
           {/* Central + Button — raised above the bar at the apex of the arc */}
           <Link href="/new">
@@ -40,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             icon={Home}
             label="Home"
             active={location === "/"}
-            style={{ position: "absolute", left: "37%", top: "7px", transform: "translateX(-50%)" }}
+            style={{ position: "absolute", left: "28%", top: "9px", transform: "translateX(-50%)" }}
           />
 
           <ArcNavItem
@@ -48,7 +48,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             icon={BarChart2}
             label="Insights"
             active={location === "/insights"}
-            style={{ position: "absolute", left: "50%", top: "38px", transform: "translateX(-50%)" }}
+            style={{ position: "absolute", left: "50%", top: "42px", transform: "translateX(-50%)" }}
           />
 
           <ArcNavItem
@@ -56,7 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             icon={History}
             label="History"
             active={location === "/history" || location.startsWith("/reveal")}
-            style={{ position: "absolute", left: "63%", top: "7px", transform: "translateX(-50%)" }}
+            style={{ position: "absolute", left: "72%", top: "9px", transform: "translateX(-50%)" }}
           />
         </div>
 

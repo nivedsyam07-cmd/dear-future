@@ -1,95 +1,130 @@
 import { useCapsule } from "@/lib/use-capsule";
-import { isBefore, startOfDay, differenceInDays } from "date-fns";
+import { useRotatingInsight } from "@/lib/use-rotating-insight";
+import { useRandomFact } from "@/lib/use-random-fact";
+import { isBefore, startOfDay, differenceInDays, format } from "date-fns";
 import { Link } from "wouter";
-import { Lock, Mail, Unlock, CloudRain, Sun } from "lucide-react";
+import {
+  Lock,
+  Mail,
+  Unlock,
+  CloudRain,
+  Sun,
+  Sparkles,
+  ShieldCheck,
+  BookOpen,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 export default function Home() {
-  const { entries, lockedEntries } = useCapsule();
+  const { entries, lockedEntries, streak } = useCapsule();
+  const insightText = useRotatingInsight(entries, streak);
+  const factText = useRandomFact();
   const today = startOfDay(new Date());
 
   const readyToOpen = lockedEntries.filter(
     (e) =>
       isBefore(new Date(e.revealDate), today) ||
-      new Date(e.revealDate).getTime() === today.getTime()
+      new Date(e.revealDate).getTime() === today.getTime(),
   );
   const stillLocked = lockedEntries.filter(
     (e) =>
       !isBefore(new Date(e.revealDate), today) &&
-      new Date(e.revealDate).getTime() !== today.getTime()
+      new Date(e.revealDate).getTime() !== today.getTime(),
   );
 
   const trulyEmpty = entries.length === 0;
 
   return (
-    <div className="flex-1 flex flex-col pt-8 px-6 pb-6">
-      <header className="mb-8 text-center">
-        <h1 className="text-2xl font-serif font-medium text-foreground">
+    <div className="flex-1 flex flex-col pt-10 px-5 pb-6">
+      {/* ── Header ── */}
+      <header className="mb-7 text-center px-2">
+        <h1 className="text-[26px] font-serif font-medium tracking-tight text-foreground leading-tight">
           Your Time Capsule
         </h1>
-        <p className="text-muted-foreground mt-1 text-sm">
+        <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
           A quiet place to store what you fear and what you hope for.
         </p>
+        <div className="mt-3 inline-flex items-center gap-1.5 bg-muted/40 border border-border/30 rounded-full px-3 py-1 text-[11px] text-muted-foreground/70">
+          <ShieldCheck className="w-3 h-3" />
+          <span>Stored only on this device — nobody else can see it</span>
+        </div>
       </header>
 
+      {/* ── Random fact card ── */}
+      <div className="mb-3 flex items-start gap-3 bg-card border border-border/40 rounded-2xl px-4 py-3.5 shadow-sm">
+        <div className="w-7 h-7 rounded-full bg-muted/60 flex items-center justify-center shrink-0 mt-0.5">
+          <BookOpen className="w-3.5 h-3.5 text-muted-foreground/70" />
+        </div>
+        <p className="text-[13px] text-muted-foreground/90 leading-relaxed pt-0.5">
+          {factText}
+        </p>
+      </div>
+
+      {/* ── Rotating insight (only when entries exist) ── */}
+      {entries.length > 0 && (
+        <div className="mb-6 flex items-start gap-3 bg-primary/8 border border-primary/20 rounded-2xl px-4 py-3.5">
+          <div className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
+            <Sparkles className="w-3.5 h-3.5 text-primary/80" />
+          </div>
+          <p className="text-[13px] text-muted-foreground leading-relaxed pt-0.5">
+            {insightText}
+          </p>
+        </div>
+      )}
+
+      {/* ── States ── */}
       {trulyEmpty ? (
-        <div className="flex-1 flex flex-col items-center justify-center text-center mt-12 mb-12 opacity-80">
-          <div className="w-20 h-20 bg-muted/50 rounded-full flex items-center justify-center mb-4">
-            <Mail className="w-8 h-8 text-muted-foreground" />
-          </div>
-          <h2 className="text-lg font-medium text-foreground mb-2">
-            Nothing locked away yet
-          </h2>
-          <p className="text-sm text-muted-foreground max-w-[250px] mb-6">
-            Write down a worry or a hope, and see how you feel when it's time to open it.
-          </p>
-          <Link
-            href="/new"
-            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium shadow-sm active:scale-95 transition-transform"
-          >
-            Create first entry
-          </Link>
-        </div>
+        <EmptyState />
       ) : lockedEntries.length === 0 ? (
-        <div className="flex-1 flex flex-col items-center justify-center text-center mt-12 mb-12 opacity-70">
-          <div className="w-20 h-20 bg-muted/40 rounded-full flex items-center justify-center mb-4">
-            <Mail className="w-8 h-8 text-muted-foreground/60" />
-          </div>
-          <h2 className="text-lg font-medium text-foreground mb-2">
-            Nothing sealed right now
-          </h2>
-          <p className="text-sm text-muted-foreground max-w-[250px]">
-            All your entries have been opened. Add something new whenever you're ready.
-          </p>
-        </div>
+        <AllOpenedState />
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-7">
+          {/* Ready to open */}
           {readyToOpen.length > 0 && (
-            <div className="space-y-3">
-              <h3 className="text-sm font-medium text-primary flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                Ready to open
-              </h3>
+            <section className="space-y-3">
+              <SectionLabel
+                dot
+                pulse
+                color="text-primary"
+                label="Ready to open"
+              />
               <div className="space-y-3">
-                {readyToOpen.map((entry) => (
-                  <EntryCard key={entry.id} entry={entry} isReady />
+                {readyToOpen.map((entry, i) => (
+                  <motion.div
+                    key={entry.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                  >
+                    <EntryCard entry={entry} isReady />
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
+          {/* Sealed for later */}
           {stillLocked.length > 0 && (
-            <div className="space-y-3 mt-8">
-              <h3 className="text-sm font-medium text-muted-foreground">
-                Sealed for later
-              </h3>
-              <div className="space-y-3">
-                {stillLocked.map((entry) => (
-                  <EntryCard key={entry.id} entry={entry} isReady={false} />
+            <section className="space-y-3">
+              <SectionLabel
+                color="text-muted-foreground/60"
+                label="Sealed for later"
+              />
+              {/* Each card gets explicit margin-bottom for clear separation */}
+              <div className="flex flex-col gap-3.5">
+                {stillLocked.map((entry, i) => (
+                  <motion.div
+                    key={entry.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <EntryCard entry={entry} isReady={false} />
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
         </div>
       )}
@@ -97,80 +132,211 @@ export default function Home() {
   );
 }
 
+/* ── Section label ── */
+function SectionLabel({
+  label,
+  color,
+  dot,
+  pulse,
+}: {
+  label: string;
+  color: string;
+  dot?: boolean;
+  pulse?: boolean;
+}) {
+  return (
+    <div className={cn("flex items-center gap-2 px-0.5", color)}>
+      {dot && (
+        <span
+          className={cn(
+            "w-1.5 h-1.5 rounded-full bg-current",
+            pulse && "animate-pulse",
+          )}
+        />
+      )}
+      <span className="text-xs font-semibold uppercase tracking-widest">
+        {label}
+      </span>
+      <div className="flex-1 h-px bg-current opacity-15 ml-1" />
+    </div>
+  );
+}
+
+/* ── Entry card ── */
 function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
   const daysUntil = differenceInDays(
     new Date(entry.revealDate),
-    startOfDay(new Date())
+    startOfDay(new Date()),
   );
   const isWorry = entry.type === "worry";
   const Icon = isWorry ? CloudRain : Sun;
 
-  return (
-    <Link href={isReady ? `/reveal/${entry.id}` : "#"}>
-      <motion.div
-        whileTap={isReady ? { scale: 0.98 } : {}}
+  const card = (
+    <motion.div
+      whileTap={isReady ? { scale: 0.975 } : {}}
+      className={cn(
+        "relative overflow-hidden rounded-2xl border transition-all duration-300",
+        isReady
+          ? "bg-card border-primary/25 shadow-[0_0_28px_-6px_hsl(162_30%_52%_/_0.18)] cursor-pointer"
+          : "bg-card/50 border-border/30 cursor-default",
+      )}
+    >
+      {/* Colour accent strip on left edge */}
+      <div
         className={cn(
-          "relative overflow-hidden p-5 rounded-2xl border transition-all duration-300 flex flex-col gap-3",
+          "absolute left-0 inset-y-0 w-[3px] rounded-l-2xl",
           isReady
-            ? "bg-card border-primary/30 shadow-[0_0_24px_-4px_hsl(162_30%_52%_/_0.15)] cursor-pointer"
-            : "bg-muted/20 border-border/40 opacity-75 cursor-default"
+            ? "bg-primary/60"
+            : isWorry
+              ? "bg-slate-400/25"
+              : "bg-amber-400/25",
         )}
-      >
-        <div className="flex justify-between items-start">
+      />
+
+      <div className="pl-5 pr-4 py-4">
+        {/* Top row — icon + category / lock badge */}
+        <div className="flex justify-between items-center mb-3">
           <div className="flex items-center gap-2">
             <div
               className={cn(
-                "p-2 rounded-full",
+                "w-7 h-7 rounded-full flex items-center justify-center",
                 isWorry
                   ? "bg-slate-500/15 text-slate-400"
-                  : "bg-amber-500/15 text-amber-400"
+                  : "bg-amber-500/15 text-amber-400",
               )}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
             </div>
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <span
+              className={cn(
+                "text-[11px] font-semibold uppercase tracking-wider",
+                isReady ? "text-muted-foreground" : "text-muted-foreground/50",
+              )}
+            >
               {entry.category}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 text-xs font-medium bg-background/60 px-2 py-1 rounded-full">
+          {/* Lock / unlock badge */}
+          <div
+            className={cn(
+              "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium",
+              isReady
+                ? "bg-primary/12 text-primary"
+                : "bg-muted/50 text-muted-foreground/50",
+            )}
+          >
             {isReady ? (
               <>
-                <Unlock className="w-3.5 h-3.5 text-primary" />
-                <span className="text-primary">Open now</span>
+                <Unlock className="w-3 h-3" />
+                Open now
               </>
             ) : (
               <>
-                <Lock className="w-3.5 h-3.5 text-muted-foreground" />
-                <span className="text-muted-foreground">
-                  {daysUntil === 1 ? "1 day" : `${daysUntil} days`}
-                </span>
+                <Lock className="w-3 h-3" />
+                {daysUntil === 1 ? "1 day" : `${daysUntil} days`}
               </>
             )}
           </div>
         </div>
 
-        <div className="pt-2">
-          {entry.eventLabel ? (
-            <p className="text-base font-serif font-medium text-foreground">
-              A {entry.type} regarding {entry.eventLabel}
-            </p>
-          ) : (
-            <div className="flex items-center gap-2">
-              <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
-                <div className="w-1/3 h-full bg-muted-foreground/20 rounded-full" />
-              </div>
-              <span className="text-xs text-muted-foreground italic">sealed</span>
+        {/* Content row */}
+        {entry.eventLabel ? (
+          <p
+            className={cn(
+              "font-serif text-[15px] leading-snug",
+              isReady ? "text-foreground" : "text-foreground/45",
+            )}
+          >
+            A {entry.type} regarding{" "}
+            <span className="italic">{entry.eventLabel}</span>
+          </p>
+        ) : (
+          <div className="flex items-center gap-2.5">
+            <div className="flex-1 h-1.5 bg-muted/60 rounded-full overflow-hidden">
+              <div
+                className={cn(
+                  "h-full w-2/5 rounded-full",
+                  isReady ? "bg-primary/25" : "bg-muted-foreground/15",
+                )}
+              />
             </div>
-          )}
-        </div>
-
-        {isReady && (
-          <div className="absolute -right-4 -bottom-4 opacity-[0.04] pointer-events-none">
-            <Mail className="w-32 h-32" />
+            <span
+              className={cn(
+                "text-[11px] italic",
+                isReady ? "text-muted-foreground/70" : "text-muted-foreground/30",
+              )}
+            >
+              sealed
+            </span>
           </div>
         )}
-      </motion.div>
-    </Link>
+
+        {/* Reveal date line */}
+        <p
+          className={cn(
+            "mt-2.5 text-[11px]",
+            isReady ? "text-primary/70" : "text-muted-foreground/35",
+          )}
+        >
+          {isReady
+            ? "Tap to open your capsule"
+            : `Opens ${format(new Date(entry.revealDate), "MMM d, yyyy")}`}
+        </p>
+      </div>
+
+      {/* Subtle ghost icon for ready cards */}
+      {isReady && (
+        <div className="absolute -right-3 -bottom-3 opacity-[0.04] pointer-events-none">
+          <Mail className="w-28 h-28" />
+        </div>
+      )}
+    </motion.div>
+  );
+
+  return isReady ? <Link href={`/reveal/${entry.id}`}>{card}</Link> : card;
+}
+
+/* ── Empty states ── */
+function EmptyState() {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center text-center py-10">
+      <div className="relative mb-6">
+        <div className="w-20 h-20 bg-muted/40 rounded-full flex items-center justify-center">
+          <Mail className="w-8 h-8 text-muted-foreground/50" />
+        </div>
+        <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+          <Lock className="w-3 h-3 text-primary/70" />
+        </div>
+      </div>
+      <h2 className="text-lg font-serif font-medium text-foreground mb-2">
+        Nothing locked away yet
+      </h2>
+      <p className="text-sm text-muted-foreground max-w-[240px] mb-7 leading-relaxed">
+        Write down a worry or a hope, and see how you feel when it's time to open it.
+      </p>
+      <Link
+        href="/new"
+        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium shadow-lg shadow-primary/20 active:scale-95 transition-transform"
+      >
+        Create first entry
+      </Link>
+    </div>
+  );
+}
+
+function AllOpenedState() {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center text-center py-10 opacity-70">
+      <div className="w-20 h-20 bg-muted/30 rounded-full flex items-center justify-center mb-5">
+        <Mail className="w-8 h-8 text-muted-foreground/50" />
+      </div>
+      <h2 className="text-lg font-serif font-medium text-foreground mb-2">
+        Nothing sealed right now
+      </h2>
+      <p className="text-sm text-muted-foreground max-w-[240px] leading-relaxed">
+        All your entries have been opened. Add something new whenever you're ready.
+      </p>
+    </div>
   );
 }
