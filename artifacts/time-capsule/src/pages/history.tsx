@@ -20,23 +20,21 @@ export default function History() {
   const trulyEmpty = entries.length === 0;
 
   return (
-    <div className="flex-1 flex flex-col pt-8 px-6 pb-6 h-full">
-      <header className="mb-6 text-center">
-        <h1 className="text-2xl font-serif font-medium text-foreground">History</h1>
+    <div className="flex-1 flex flex-col pt-10 px-5 md:px-10 lg:px-16 md:pt-12 pb-4 max-w-5xl mx-auto w-full">
+      <header className="mb-6 text-center md:text-left">
+        <h1 className="text-2xl md:text-3xl font-serif font-medium text-foreground">History</h1>
         <p className="text-muted-foreground mt-1 text-sm">Every entry you've created.</p>
       </header>
 
       {entries.length > 0 && (
-        <div className="flex bg-muted/60 p-1 rounded-lg mb-6 shrink-0">
+        <div className="flex bg-muted/60 p-1 rounded-lg mb-6 md:max-w-xs shrink-0">
           {(["all", "worry", "hope"] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
               className={cn(
                 "flex-1 py-1.5 text-xs font-medium rounded-md capitalize transition-colors",
-                filter === f
-                  ? "bg-card shadow-sm text-foreground"
-                  : "text-muted-foreground"
+                filter === f ? "bg-card shadow-sm text-foreground" : "text-muted-foreground",
               )}
             >
               {f}
@@ -46,27 +44,25 @@ export default function History() {
       )}
 
       {trulyEmpty ? (
-        <div className="flex-1 flex flex-col items-center justify-center text-center opacity-80 pb-20">
+        <div className="flex-1 flex flex-col items-center justify-center text-center opacity-80 py-20">
           <Calendar className="w-10 h-10 text-muted-foreground mb-4" />
           <h2 className="text-lg font-medium text-foreground mb-1">No entries yet</h2>
-          <p className="text-sm text-muted-foreground">
-            Entries will appear here once you create them.
-          </p>
+          <p className="text-sm text-muted-foreground">Entries will appear here once you create them.</p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex-1 flex flex-col items-center justify-center text-center opacity-80 pb-20">
+        <div className="flex-1 flex flex-col items-center justify-center text-center opacity-80 py-20">
           <Calendar className="w-10 h-10 text-muted-foreground mb-4" />
           <h2 className="text-lg font-medium text-foreground mb-1">No {filter}s found</h2>
           <p className="text-sm text-muted-foreground">Try switching the filter above.</p>
         </div>
       ) : (
-        <div className="space-y-4 overflow-y-auto pb-8 pr-1 -mr-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-4">
           {filtered.map((entry) =>
             entry.locked ? (
               <LockedHistoryRow key={entry.id} entry={entry} />
             ) : (
               <RevealedHistoryRow key={entry.id} entry={entry} />
-            )
+            ),
           )}
         </div>
       )}
@@ -79,27 +75,23 @@ function LockedHistoryRow({ entry }: { entry: Entry }) {
   const Icon = isWorry ? CloudRain : Sun;
 
   return (
-    <div className="bg-muted/20 border border-border/30 rounded-2xl p-4 flex items-center gap-3 opacity-65">
+    <div className="bg-muted/20 border border-border/30 rounded-2xl p-4 flex items-center gap-3 opacity-60">
       <div
         className={cn(
           "p-2 rounded-full shrink-0",
-          isWorry ? "bg-slate-500/15 text-slate-400" : "bg-amber-500/15 text-amber-400"
+          isWorry ? "bg-slate-500/15 text-slate-400" : "bg-amber-500/15 text-amber-400",
         )}
       >
         <Icon className="w-4 h-4" />
       </div>
-
       <div className="flex-1 min-w-0">
         <p className="text-sm font-serif text-foreground/70 truncate">
-          {entry.eventLabel
-            ? `A ${entry.type} regarding ${entry.eventLabel}`
-            : `A sealed ${entry.type}`}
+          {entry.eventLabel ? `A ${entry.type} regarding ${entry.eventLabel}` : `A sealed ${entry.type}`}
         </p>
         <p className="text-xs text-muted-foreground mt-0.5">
           Opens {format(new Date(entry.revealDate), "MMM d, yyyy")}
         </p>
       </div>
-
       <Lock className="w-3.5 h-3.5 text-muted-foreground/40 shrink-0" />
     </div>
   );
@@ -107,22 +99,16 @@ function LockedHistoryRow({ entry }: { entry: Entry }) {
 
 function RevealedHistoryRow({ entry }: { entry: Entry }) {
   return (
-    <div className="bg-card border border-border/50 rounded-2xl p-5 shadow-sm">
+    <div className="bg-card border border-border/50 rounded-2xl p-5 shadow-sm flex flex-col">
       <div className="flex justify-between items-start mb-3">
         <div className="flex items-center gap-2">
           <div
             className={cn(
               "p-1.5 rounded-md",
-              entry.type === "worry"
-                ? "bg-slate-500/15 text-slate-400"
-                : "bg-amber-500/15 text-amber-400"
+              entry.type === "worry" ? "bg-slate-500/15 text-slate-400" : "bg-amber-500/15 text-amber-400",
             )}
           >
-            {entry.type === "worry" ? (
-              <CloudRain className="w-3.5 h-3.5" />
-            ) : (
-              <Sun className="w-3.5 h-3.5" />
-            )}
+            {entry.type === "worry" ? <CloudRain className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
           </div>
           <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
             {entry.category}
@@ -133,11 +119,11 @@ function RevealedHistoryRow({ entry }: { entry: Entry }) {
         </span>
       </div>
 
-      <p className="text-sm text-foreground font-serif leading-relaxed mb-4">
+      <p className="text-sm text-foreground font-serif leading-relaxed mb-4 flex-1">
         "{entry.text}"
       </p>
 
-      <div className="flex items-center justify-between pt-4 border-t border-border/30">
+      <div className="flex items-center justify-between pt-4 border-t border-border/30 mt-auto">
         <OutcomeBadge outcome={entry.outcome!} />
         <div className="flex items-center gap-3 text-xs">
           <div className="flex flex-col items-end">
@@ -156,26 +142,21 @@ function RevealedHistoryRow({ entry }: { entry: Entry }) {
 }
 
 function OutcomeBadge({ outcome }: { outcome: string }) {
-  if (outcome === "came_true") {
+  if (outcome === "came_true")
     return (
       <div className="flex items-center gap-1.5 text-xs font-medium text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-full">
-        <CheckCircle2 className="w-3.5 h-3.5" />
-        Came true
+        <CheckCircle2 className="w-3.5 h-3.5" /> Came true
       </div>
     );
-  }
-  if (outcome === "partially") {
+  if (outcome === "partially")
     return (
       <div className="flex items-center gap-1.5 text-xs font-medium text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full">
-        <CircleDashed className="w-3.5 h-3.5" />
-        Partially
+        <CircleDashed className="w-3.5 h-3.5" /> Partially
       </div>
     );
-  }
   return (
     <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
-      <XCircle className="w-3.5 h-3.5" />
-      Didn't happen
+      <XCircle className="w-3.5 h-3.5" /> Didn't happen
     </div>
   );
 }

@@ -1,15 +1,16 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+import { Route, Switch, Router as WouterRouter } from "wouter";
 
-import { AppShell } from '@/components/layout/app-shell';
-import Home from '@/pages/home';
-import NewEntry from '@/pages/new';
-import RevealEntry from '@/pages/reveal';
-import Insights from '@/pages/insights';
-import History from '@/pages/history';
+import { AppShell } from "@/components/layout/app-shell";
+import { DeviceStorageNotice } from "@/components/device-storage-notice";
+import Home from "@/pages/home";
+import NewEntry from "@/pages/new";
+import RevealEntry from "@/pages/reveal";
+import Insights from "@/pages/insights";
+import History from "@/pages/history";
 
 const queryClient = new QueryClient();
 
@@ -32,9 +33,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
+        <DeviceStorageNotice />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

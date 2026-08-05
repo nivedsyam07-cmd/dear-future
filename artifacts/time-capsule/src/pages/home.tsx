@@ -36,10 +36,10 @@ export default function Home() {
   const trulyEmpty = entries.length === 0;
 
   return (
-    <div className="flex-1 flex flex-col pt-10 px-5 pb-6">
+    <div className="flex-1 flex flex-col pt-10 px-5 md:px-10 lg:px-16 md:pt-12 pb-4 max-w-5xl mx-auto w-full">
       {/* ── Header ── */}
-      <header className="mb-7 text-center px-2">
-        <h1 className="text-[26px] font-serif font-medium tracking-tight text-foreground leading-tight">
+      <header className="mb-7 text-center md:text-left px-2 md:px-0">
+        <h1 className="text-[26px] md:text-3xl font-serif font-medium tracking-tight text-foreground leading-tight">
           Your Time Capsule
         </h1>
         <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
@@ -51,27 +51,31 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ── Random fact card ── */}
-      <div className="mb-3 flex items-start gap-3 bg-card border border-border/40 rounded-2xl px-4 py-3.5 shadow-sm">
-        <div className="w-7 h-7 rounded-full bg-muted/60 flex items-center justify-center shrink-0 mt-0.5">
-          <BookOpen className="w-3.5 h-3.5 text-muted-foreground/70" />
-        </div>
-        <p className="text-[13px] text-muted-foreground/90 leading-relaxed pt-0.5">
-          {factText}
-        </p>
-      </div>
-
-      {/* ── Rotating insight (only when entries exist) ── */}
-      {entries.length > 0 && (
-        <div className="mb-6 flex items-start gap-3 bg-primary/8 border border-primary/20 rounded-2xl px-4 py-3.5">
-          <div className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
-            <Sparkles className="w-3.5 h-3.5 text-primary/80" />
+      {/* ── Info cards — side by side on desktop ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+        <div className="flex items-start gap-3 bg-card border border-border/40 rounded-2xl px-4 py-3.5 shadow-sm">
+          <div className="w-7 h-7 rounded-full bg-muted/60 flex items-center justify-center shrink-0 mt-0.5">
+            <BookOpen className="w-3.5 h-3.5 text-muted-foreground/70" />
           </div>
-          <p className="text-[13px] text-muted-foreground leading-relaxed pt-0.5">
-            {insightText}
+          <p className="text-[13px] text-muted-foreground/90 leading-relaxed pt-0.5">
+            {factText}
           </p>
         </div>
-      )}
+
+        {entries.length > 0 ? (
+          <div className="flex items-start gap-3 bg-primary/8 border border-primary/20 rounded-2xl px-4 py-3.5">
+            <div className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
+              <Sparkles className="w-3.5 h-3.5 text-primary/80" />
+            </div>
+            <p className="text-[13px] text-muted-foreground leading-relaxed pt-0.5">
+              {insightText}
+            </p>
+          </div>
+        ) : (
+          /* Placeholder to keep grid symmetrical when no insight */
+          <div className="hidden md:block" />
+        )}
+      </div>
 
       {/* ── States ── */}
       {trulyEmpty ? (
@@ -79,17 +83,11 @@ export default function Home() {
       ) : lockedEntries.length === 0 ? (
         <AllOpenedState />
       ) : (
-        <div className="space-y-7">
-          {/* Ready to open */}
+        <div className="space-y-8">
           {readyToOpen.length > 0 && (
             <section className="space-y-3">
-              <SectionLabel
-                dot
-                pulse
-                color="text-primary"
-                label="Ready to open"
-              />
-              <div className="space-y-3">
+              <SectionLabel dot pulse color="text-primary" label="Ready to open" />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {readyToOpen.map((entry, i) => (
                   <motion.div
                     key={entry.id}
@@ -104,15 +102,10 @@ export default function Home() {
             </section>
           )}
 
-          {/* Sealed for later */}
           {stillLocked.length > 0 && (
             <section className="space-y-3">
-              <SectionLabel
-                color="text-muted-foreground/60"
-                label="Sealed for later"
-              />
-              {/* Each card gets explicit margin-bottom for clear separation */}
-              <div className="flex flex-col gap-3.5">
+              <SectionLabel color="text-muted-foreground/60" label="Sealed for later" />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {stillLocked.map((entry, i) => (
                   <motion.div
                     key={entry.id}
@@ -132,7 +125,6 @@ export default function Home() {
   );
 }
 
-/* ── Section label ── */
 function SectionLabel({
   label,
   color,
@@ -147,27 +139,16 @@ function SectionLabel({
   return (
     <div className={cn("flex items-center gap-2 px-0.5", color)}>
       {dot && (
-        <span
-          className={cn(
-            "w-1.5 h-1.5 rounded-full bg-current",
-            pulse && "animate-pulse",
-          )}
-        />
+        <span className={cn("w-1.5 h-1.5 rounded-full bg-current", pulse && "animate-pulse")} />
       )}
-      <span className="text-xs font-semibold uppercase tracking-widest">
-        {label}
-      </span>
+      <span className="text-xs font-semibold uppercase tracking-widest">{label}</span>
       <div className="flex-1 h-px bg-current opacity-15 ml-1" />
     </div>
   );
 }
 
-/* ── Entry card ── */
 function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
-  const daysUntil = differenceInDays(
-    new Date(entry.revealDate),
-    startOfDay(new Date()),
-  );
+  const daysUntil = differenceInDays(new Date(entry.revealDate), startOfDay(new Date()));
   const isWorry = entry.type === "worry";
   const Icon = isWorry ? CloudRain : Sun;
 
@@ -175,13 +156,13 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
     <motion.div
       whileTap={isReady ? { scale: 0.975 } : {}}
       className={cn(
-        "relative overflow-hidden rounded-2xl border transition-all duration-300",
+        "relative overflow-hidden rounded-2xl border transition-all duration-300 h-full",
         isReady
-          ? "bg-card border-primary/25 shadow-[0_0_28px_-6px_hsl(162_30%_52%_/_0.18)] cursor-pointer"
+          ? "bg-card border-primary/25 shadow-[0_0_28px_-6px_hsl(162_30%_52%_/_0.18)] cursor-pointer hover:shadow-[0_0_32px_-4px_hsl(162_30%_52%_/_0.25)] hover:border-primary/40"
           : "bg-card/50 border-border/30 cursor-default",
       )}
     >
-      {/* Colour accent strip on left edge */}
+      {/* Left colour accent strip */}
       <div
         className={cn(
           "absolute left-0 inset-y-0 w-[3px] rounded-l-2xl",
@@ -194,15 +175,13 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
       />
 
       <div className="pl-5 pr-4 py-4">
-        {/* Top row — icon + category / lock badge */}
+        {/* Top row */}
         <div className="flex justify-between items-center mb-3">
           <div className="flex items-center gap-2">
             <div
               className={cn(
                 "w-7 h-7 rounded-full flex items-center justify-center",
-                isWorry
-                  ? "bg-slate-500/15 text-slate-400"
-                  : "bg-amber-500/15 text-amber-400",
+                isWorry ? "bg-slate-500/15 text-slate-400" : "bg-amber-500/15 text-amber-400",
               )}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -217,13 +196,10 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
             </span>
           </div>
 
-          {/* Lock / unlock badge */}
           <div
             className={cn(
               "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium",
-              isReady
-                ? "bg-primary/12 text-primary"
-                : "bg-muted/50 text-muted-foreground/50",
+              isReady ? "bg-primary/12 text-primary" : "bg-muted/50 text-muted-foreground/50",
             )}
           >
             {isReady ? (
@@ -240,52 +216,30 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
           </div>
         </div>
 
-        {/* Content row */}
+        {/* Content */}
         {entry.eventLabel ? (
-          <p
-            className={cn(
-              "font-serif text-[15px] leading-snug",
-              isReady ? "text-foreground" : "text-foreground/45",
-            )}
-          >
-            A {entry.type} regarding{" "}
-            <span className="italic">{entry.eventLabel}</span>
+          <p className={cn("font-serif text-[15px] leading-snug", isReady ? "text-foreground" : "text-foreground/45")}>
+            A {entry.type} regarding <span className="italic">{entry.eventLabel}</span>
           </p>
         ) : (
           <div className="flex items-center gap-2.5">
             <div className="flex-1 h-1.5 bg-muted/60 rounded-full overflow-hidden">
-              <div
-                className={cn(
-                  "h-full w-2/5 rounded-full",
-                  isReady ? "bg-primary/25" : "bg-muted-foreground/15",
-                )}
-              />
+              <div className={cn("h-full w-2/5 rounded-full", isReady ? "bg-primary/25" : "bg-muted-foreground/15")} />
             </div>
-            <span
-              className={cn(
-                "text-[11px] italic",
-                isReady ? "text-muted-foreground/70" : "text-muted-foreground/30",
-              )}
-            >
+            <span className={cn("text-[11px] italic", isReady ? "text-muted-foreground/70" : "text-muted-foreground/30")}>
               sealed
             </span>
           </div>
         )}
 
-        {/* Reveal date line */}
-        <p
-          className={cn(
-            "mt-2.5 text-[11px]",
-            isReady ? "text-primary/70" : "text-muted-foreground/35",
-          )}
-        >
+        {/* Footer line */}
+        <p className={cn("mt-2.5 text-[11px]", isReady ? "text-primary/70" : "text-muted-foreground/35")}>
           {isReady
             ? "Tap to open your capsule"
             : `Opens ${format(new Date(entry.revealDate), "MMM d, yyyy")}`}
         </p>
       </div>
 
-      {/* Subtle ghost icon for ready cards */}
       {isReady && (
         <div className="absolute -right-3 -bottom-3 opacity-[0.04] pointer-events-none">
           <Mail className="w-28 h-28" />
@@ -294,10 +248,9 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
     </motion.div>
   );
 
-  return isReady ? <Link href={`/reveal/${entry.id}`}>{card}</Link> : card;
+  return isReady ? <Link href={`/reveal/${entry.id}`} className="block h-full">{card}</Link> : card;
 }
 
-/* ── Empty states ── */
 function EmptyState() {
   return (
     <div className="flex-1 flex flex-col items-center justify-center text-center py-10">
@@ -309,9 +262,7 @@ function EmptyState() {
           <Lock className="w-3 h-3 text-primary/70" />
         </div>
       </div>
-      <h2 className="text-lg font-serif font-medium text-foreground mb-2">
-        Nothing locked away yet
-      </h2>
+      <h2 className="text-lg font-serif font-medium text-foreground mb-2">Nothing locked away yet</h2>
       <p className="text-sm text-muted-foreground max-w-[240px] mb-7 leading-relaxed">
         Write down a worry or a hope, and see how you feel when it's time to open it.
       </p>
@@ -331,9 +282,7 @@ function AllOpenedState() {
       <div className="w-20 h-20 bg-muted/30 rounded-full flex items-center justify-center mb-5">
         <Mail className="w-8 h-8 text-muted-foreground/50" />
       </div>
-      <h2 className="text-lg font-serif font-medium text-foreground mb-2">
-        Nothing sealed right now
-      </h2>
+      <h2 className="text-lg font-serif font-medium text-foreground mb-2">Nothing sealed right now</h2>
       <p className="text-sm text-muted-foreground max-w-[240px] leading-relaxed">
         All your entries have been opened. Add something new whenever you're ready.
       </p>
