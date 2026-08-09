@@ -60,44 +60,44 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Both :root and .dark use the same muted olive-sage palette */
+/* Both :root and .dark use the same soft powder blue palette */
 :root {
-  --background: 68 9% 51%;
-  --foreground: 70 15% 12%;
-  --border: 68 10% 42%;
-  --input: 68 10% 42%;
+  --background: 193 43% 81%;
+  --foreground: 205 30% 16%;
+  --border: 193 30% 68%;
+  --input: 193 30% 68%;
   --ring: 155 35% 42%;
 
-  --card: 68 10% 60%;
-  --card-foreground: 70 15% 12%;
-  --card-border: 68 10% 44%;
+  --card: 193 40% 90%;
+  --card-foreground: 205 30% 16%;
+  --card-border: 193 30% 70%;
 
-  --popover: 68 10% 60%;
-  --popover-foreground: 70 15% 12%;
-  --popover-border: 68 10% 44%;
+  --popover: 193 40% 90%;
+  --popover-foreground: 205 30% 16%;
+  --popover-border: 193 30% 70%;
 
   --primary: 155 32% 40%;
-  --primary-foreground: 68 10% 60%;
+  --primary-foreground: 193 40% 90%;
 
   --secondary: 100 15% 55%;
-  --secondary-foreground: 68 10% 60%;
+  --secondary-foreground: 193 40% 90%;
 
-  --muted: 68 8% 55%;
-  --muted-foreground: 70 10% 30%;
+  --muted: 193 32% 85%;
+  --muted-foreground: 205 18% 36%;
 
-  --accent: 68 10% 57%;
-  --accent-foreground: 70 15% 12%;
+  --accent: 193 33% 86%;
+  --accent-foreground: 205 30% 16%;
 
   --destructive: 350 55% 48%;
-  --destructive-foreground: 68 10% 60%;
+  --destructive-foreground: 193 40% 90%;
 
-  --sidebar: 68 9% 51%;
-  --sidebar-foreground: 70 15% 12%;
-  --sidebar-border: 68 10% 42%;
+  --sidebar: 193 43% 81%;
+  --sidebar-foreground: 205 30% 16%;
+  --sidebar-border: 193 30% 68%;
   --sidebar-primary: 155 32% 40%;
-  --sidebar-primary-foreground: 68 10% 60%;
-  --sidebar-accent: 68 8% 55%;
-  --sidebar-accent-foreground: 70 15% 12%;
+  --sidebar-primary-foreground: 193 40% 90%;
+  --sidebar-accent: 193 32% 85%;
+  --sidebar-accent-foreground: 205 30% 16%;
   --sidebar-ring: 155 35% 42%;
 
   --chart-1: 155 35% 45%;
@@ -137,42 +137,42 @@
 
 /* .dark mirrors :root since app uses a single fixed palette */
 .dark {
-  --background: 68 9% 51%;
-  --foreground: 70 15% 12%;
-  --border: 68 10% 42%;
-  --input: 68 10% 42%;
+  --background: 193 43% 81%;
+  --foreground: 205 30% 16%;
+  --border: 193 30% 68%;
+  --input: 193 30% 68%;
   --ring: 155 35% 42%;
 
-  --card: 68 10% 60%;
-  --card-foreground: 70 15% 12%;
-  --card-border: 68 10% 44%;
+  --card: 193 40% 90%;
+  --card-foreground: 205 30% 16%;
+  --card-border: 193 30% 70%;
 
-  --popover: 68 10% 60%;
-  --popover-foreground: 70 15% 12%;
-  --popover-border: 68 10% 44%;
+  --popover: 193 40% 90%;
+  --popover-foreground: 205 30% 16%;
+  --popover-border: 193 30% 70%;
 
   --primary: 155 32% 40%;
-  --primary-foreground: 68 10% 60%;
+  --primary-foreground: 193 40% 90%;
 
   --secondary: 100 15% 55%;
-  --secondary-foreground: 68 10% 60%;
+  --secondary-foreground: 193 40% 90%;
 
-  --muted: 68 8% 55%;
-  --muted-foreground: 70 10% 30%;
+  --muted: 193 32% 85%;
+  --muted-foreground: 205 18% 36%;
 
-  --accent: 68 10% 57%;
-  --accent-foreground: 70 15% 12%;
+  --accent: 193 33% 86%;
+  --accent-foreground: 205 30% 16%;
 
   --destructive: 350 55% 48%;
-  --destructive-foreground: 68 10% 60%;
+  --destructive-foreground: 193 40% 90%;
 
-  --sidebar: 68 9% 51%;
-  --sidebar-foreground: 70 15% 12%;
-  --sidebar-border: 68 10% 42%;
+  --sidebar: 193 43% 81%;
+  --sidebar-foreground: 205 30% 16%;
+  --sidebar-border: 193 30% 68%;
   --sidebar-primary: 155 32% 40%;
-  --sidebar-primary-foreground: 68 10% 60%;
-  --sidebar-accent: 68 8% 55%;
-  --sidebar-accent-foreground: 70 15% 12%;
+  --sidebar-primary-foreground: 193 40% 90%;
+  --sidebar-accent: 193 32% 85%;
+  --sidebar-accent-foreground: 205 30% 16%;
   --sidebar-ring: 155 35% 42%;
 
   --chart-1: 155 35% 45%;

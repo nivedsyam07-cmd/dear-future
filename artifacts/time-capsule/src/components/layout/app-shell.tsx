@@ -1,3 +1,4 @@
+import { getStoredName } from "@/components/src/components/name-capture-popup";
 import { Link, useLocation } from "wouter";
 import { Home, BarChart2, Plus, History, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -7,10 +8,16 @@ const SIDEBAR_W = 240;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
+  const userName = getStoredName();
 
   const navItems = [
     { href: "/", icon: Home, label: "Home", active: location === "/" },
-    { href: "/insights", icon: BarChart2, label: "Insights", active: location === "/insights" },
+    {
+      href: "/insights",
+      icon: BarChart2,
+      label: "Insights",
+      active: location === "/insights",
+    },
     {
       href: "/history",
       icon: History,
@@ -21,7 +28,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-[100dvh] bg-background flex">
-
       {/* ── Desktop sidebar ── */}
       <aside
         className="hidden md:flex fixed inset-y-0 left-0 flex-col bg-card border-r border-border/30 z-40"
@@ -35,9 +41,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="min-w-0">
               <p className="text-sm font-serif font-semibold text-foreground leading-none">
-                Time Capsule
+                Dear Future
               </p>
-              <p className="text-[11px] text-muted-foreground mt-1">Your private vault</p>
+              <p className="text-[11px] text-muted-foreground mt-1">
+                {userName
+                  ? `${userName}'s private vault`
+                  : "Your private vault"}
+              </p>
             </div>
           </div>
         </div>
@@ -52,7 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors",
                 active
                   ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
+                  : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
               )}
             >
               <Icon
@@ -128,13 +138,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="flex flex-col items-center gap-0.5 transition-colors"
               >
                 <Icon
-                  className={cn("w-5 h-5", active ? "text-primary" : "text-muted-foreground/45")}
+                  className={cn(
+                    "w-5 h-5",
+                    active ? "text-primary" : "text-muted-foreground/45",
+                  )}
                   strokeWidth={active ? 2.5 : 2}
                 />
                 <span
                   className={cn(
                     "text-[10px] font-medium leading-none",
-                    active ? "text-primary" : "text-muted-foreground/45"
+                    active ? "text-primary" : "text-muted-foreground/45",
                   )}
                 >
                   {label}

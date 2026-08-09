@@ -1,4 +1,5 @@
 import { useCapsule } from "@/lib/use-capsule";
+import { OnboardingGuide } from "@/components/onboarding-guide";
 import { useRotatingInsight } from "@/lib/use-rotating-insight";
 import { useRandomFact } from "@/lib/use-random-fact";
 import { isBefore, startOfDay, differenceInDays, format } from "date-fns";
@@ -40,7 +41,7 @@ export default function Home() {
       {/* ── Header ── */}
       <header className="mb-7 text-center md:text-left px-2 md:px-0">
         <h1 className="text-[26px] md:text-3xl font-serif font-medium tracking-tight text-foreground leading-tight">
-          Your Time Capsule
+          Dear Future
         </h1>
         <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
           A quiet place to store what you fear and what you hope for.
@@ -86,7 +87,12 @@ export default function Home() {
         <div className="space-y-8">
           {readyToOpen.length > 0 && (
             <section className="space-y-3">
-              <SectionLabel dot pulse color="text-primary" label="Ready to open" />
+              <SectionLabel
+                dot
+                pulse
+                color="text-primary"
+                label="Ready to open"
+              />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {readyToOpen.map((entry, i) => (
                   <motion.div
@@ -104,7 +110,10 @@ export default function Home() {
 
           {stillLocked.length > 0 && (
             <section className="space-y-3">
-              <SectionLabel color="text-muted-foreground/60" label="Sealed for later" />
+              <SectionLabel
+                color="text-muted-foreground/60"
+                label="Sealed for later"
+              />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {stillLocked.map((entry, i) => (
                   <motion.div
@@ -121,6 +130,8 @@ export default function Home() {
           )}
         </div>
       )}
+
+      <OnboardingGuide />
     </div>
   );
 }
@@ -139,16 +150,26 @@ function SectionLabel({
   return (
     <div className={cn("flex items-center gap-2 px-0.5", color)}>
       {dot && (
-        <span className={cn("w-1.5 h-1.5 rounded-full bg-current", pulse && "animate-pulse")} />
+        <span
+          className={cn(
+            "w-1.5 h-1.5 rounded-full bg-current",
+            pulse && "animate-pulse",
+          )}
+        />
       )}
-      <span className="text-xs font-semibold uppercase tracking-widest">{label}</span>
+      <span className="text-xs font-semibold uppercase tracking-widest">
+        {label}
+      </span>
       <div className="flex-1 h-px bg-current opacity-15 ml-1" />
     </div>
   );
 }
 
 function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
-  const daysUntil = differenceInDays(new Date(entry.revealDate), startOfDay(new Date()));
+  const daysUntil = differenceInDays(
+    new Date(entry.revealDate),
+    startOfDay(new Date()),
+  );
   const isWorry = entry.type === "worry";
   const Icon = isWorry ? CloudRain : Sun;
 
@@ -181,7 +202,9 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
             <div
               className={cn(
                 "w-7 h-7 rounded-full flex items-center justify-center",
-                isWorry ? "bg-slate-500/15 text-slate-400" : "bg-amber-500/15 text-amber-400",
+                isWorry
+                  ? "bg-slate-500/15 text-slate-400"
+                  : "bg-amber-500/15 text-amber-400",
               )}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -199,7 +222,9 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
           <div
             className={cn(
               "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium",
-              isReady ? "bg-primary/12 text-primary" : "bg-muted/50 text-muted-foreground/50",
+              isReady
+                ? "bg-primary/12 text-primary"
+                : "bg-muted/50 text-muted-foreground/50",
             )}
           >
             {isReady ? (
@@ -218,22 +243,45 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
 
         {/* Content */}
         {entry.eventLabel ? (
-          <p className={cn("font-serif text-[15px] leading-snug", isReady ? "text-foreground" : "text-foreground/45")}>
-            A {entry.type} regarding <span className="italic">{entry.eventLabel}</span>
+          <p
+            className={cn(
+              "font-serif text-[15px] leading-snug",
+              isReady ? "text-foreground" : "text-foreground/45",
+            )}
+          >
+            A {entry.type} regarding{" "}
+            <span className="italic">{entry.eventLabel}</span>
           </p>
         ) : (
           <div className="flex items-center gap-2.5">
             <div className="flex-1 h-1.5 bg-muted/60 rounded-full overflow-hidden">
-              <div className={cn("h-full w-2/5 rounded-full", isReady ? "bg-primary/25" : "bg-muted-foreground/15")} />
+              <div
+                className={cn(
+                  "h-full w-2/5 rounded-full",
+                  isReady ? "bg-primary/25" : "bg-muted-foreground/15",
+                )}
+              />
             </div>
-            <span className={cn("text-[11px] italic", isReady ? "text-muted-foreground/70" : "text-muted-foreground/30")}>
+            <span
+              className={cn(
+                "text-[11px] italic",
+                isReady
+                  ? "text-muted-foreground/70"
+                  : "text-muted-foreground/30",
+              )}
+            >
               sealed
             </span>
           </div>
         )}
 
         {/* Footer line */}
-        <p className={cn("mt-2.5 text-[11px]", isReady ? "text-primary/70" : "text-muted-foreground/35")}>
+        <p
+          className={cn(
+            "mt-2.5 text-[11px]",
+            isReady ? "text-primary/70" : "text-muted-foreground/35",
+          )}
+        >
           {isReady
             ? "Tap to open your capsule"
             : `Opens ${format(new Date(entry.revealDate), "MMM d, yyyy")}`}
@@ -248,7 +296,13 @@ function EntryCard({ entry, isReady }: { entry: any; isReady: boolean }) {
     </motion.div>
   );
 
-  return isReady ? <Link href={`/reveal/${entry.id}`} className="block h-full">{card}</Link> : card;
+  return isReady ? (
+    <Link href={`/reveal/${entry.id}`} className="block h-full">
+      {card}
+    </Link>
+  ) : (
+    card
+  );
 }
 
 function EmptyState() {
@@ -262,9 +316,12 @@ function EmptyState() {
           <Lock className="w-3 h-3 text-primary/70" />
         </div>
       </div>
-      <h2 className="text-lg font-serif font-medium text-foreground mb-2">Nothing locked away yet</h2>
+      <h2 className="text-lg font-serif font-medium text-foreground mb-2">
+        Nothing locked away yet
+      </h2>
       <p className="text-sm text-muted-foreground max-w-[240px] mb-7 leading-relaxed">
-        Write down a worry or a hope, and see how you feel when it's time to open it.
+        Write down a worry or a hope, and see how you feel when it's time to
+        open it.
       </p>
       <Link
         href="/new"
@@ -282,9 +339,12 @@ function AllOpenedState() {
       <div className="w-20 h-20 bg-muted/30 rounded-full flex items-center justify-center mb-5">
         <Mail className="w-8 h-8 text-muted-foreground/50" />
       </div>
-      <h2 className="text-lg font-serif font-medium text-foreground mb-2">Nothing sealed right now</h2>
+      <h2 className="text-lg font-serif font-medium text-foreground mb-2">
+        Nothing sealed right now
+      </h2>
       <p className="text-sm text-muted-foreground max-w-[240px] leading-relaxed">
-        All your entries have been opened. Add something new whenever you're ready.
+        All your entries have been opened. Add something new whenever you're
+        ready.
       </p>
     </div>
   );

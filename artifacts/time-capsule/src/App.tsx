@@ -6,6 +6,7 @@ import { Route, Switch, Router as WouterRouter } from "wouter";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { DeviceStorageNotice } from "@/components/device-storage-notice";
+import { NameCapturePopup } from "@/components/src/components/name-capture-popup";
 import Home from "@/pages/home";
 import NewEntry from "@/pages/new";
 import RevealEntry from "@/pages/reveal";
@@ -36,6 +37,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
+        <NameCapturePopup />
         <DeviceStorageNotice />
         <Toaster />
       </TooltipProvider>
