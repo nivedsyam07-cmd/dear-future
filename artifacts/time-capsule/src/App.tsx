@@ -12,6 +12,7 @@ import NewEntry from "@/pages/new";
 import RevealEntry from "@/pages/reveal";
 import Insights from "@/pages/insights";
 import History from "@/pages/history";
+import CheckIn from "@/pages/checkin";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/reveal/:id" component={RevealEntry} />
         <Route path="/insights" component={Insights} />
         <Route path="/history" component={History} />
+        <Route path="/checkin" component={CheckIn} />
         <Route component={NotFound} />
       </Switch>
     </AppShell>
