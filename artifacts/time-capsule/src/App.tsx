@@ -43,6 +43,7 @@ function App() {
         <NameCapturePopup />
         <DeviceStorageNotice />
         <Toaster />
+        <Analytics />
       </TooltipProvider>
     </QueryClientProvider>
   );
