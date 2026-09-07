@@ -1,6 +1,6 @@
 import { getStoredName } from "@/components/src/components/name-capture-popup";
 import { Link, useLocation } from "wouter";
-import { Home, BarChart2, Plus, History, Lock } from "lucide-react";
+import { Home, BarChart2, Plus, History, Lock, HeartHandshake } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -12,6 +12,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: "/", icon: Home, label: "Home", active: location === "/" },
+    {
+      href: "/checkin",
+      icon: HeartHandshake,
+      label: "Check In",
+      active: location === "/checkin",
+    },
     {
       href: "/insights",
       icon: BarChart2,
@@ -121,9 +127,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {navItems.map(({ href, icon: Icon, label, active }, i) => {
             const positions = [
-              { left: "28%", top: "9px" },
-              { left: "50%", top: "42px" },
-              { left: "72%", top: "9px" },
+              { left: "15%", top: "22px" },
+              { left: "38%", top: "6px" },
+              { left: "62%", top: "6px" },
+              { left: "85%", top: "22px" },
             ];
             return (
               <Link
